@@ -98,7 +98,7 @@ ${T(405,58,'SUPER STRIKER',40,'#fff','middle')}${T(405,112,'LEGENDS',60,'#ffc83d
 ${card(610,50,335,135,'#1769d1','ทัวร์นาเมนต์','รอบ '+(S.cup+1)+' จาก 3','start(1)')}
 ${card(610,195,162,90,'#e8642c','เนื้อเรื่อง','เดินในเมือง บท '+((S.story|0)+1),'story()')}${card(782,195,162,90,'#14913f','ลีก','แข่งสะสมแต้ม','league()')}${card(610,295,162,90,'#8b3fd1','ฟุตบอลโลก','ชิงแชมป์โลก','worldCup()')}${card(782,295,162,90,'#d9334a','จัดอันดับ','ไต่แรงก์ (AI)','online()')}
 <text id="note" x="778" y="408" fill="#fff" font-size="16" text-anchor="middle"></text>
-${card(20,394,220,66,'#8b3fd1','🛒 ร้านค้า','สุ่มนักเตะ · คัมภีร์สกิล','store()')}${card(20,476,220,52,'#0d2a5c','จัดทีม / พัฒนา','','squad()')}
+${card(20,374,220,70,'#8b3fd1','🛒 ร้านค้า','สุ่มนักเตะ · คัมภีร์สกิล','store()')}${card(20,456,220,62,'#0d2a5c','จัดทีม / พัฒนา','ดูนักเตะ · ฟื้นฟู','squad()')}
 
 <g onclick="start(0)">${P('M640 425H945L920 520H615Z','#ffc83d','#fff',5)}${T(775,475,'เริ่มการแข่งขัน',34,'#fff','middle')}${T(775,505,'กระชับมิตร',18,'#fff','middle')}</g></svg>`;ui.className='home'}
 const row=(d,x='')=>`<button class="p ${x}" data-id="${d.id}"><svg width="34" height="34"><circle cx="17" cy="19" r="13" fill="${d.skin}"/><path d="M4 18Q${d.st*4} ${d.st-4} 30 18Q17 ${6+d.st} 4 18" fill="${d.hair}"/><circle cx="12" cy="21" r="2"/><circle cx="22" cy="21" r="2"/><path d="M12 26q5 4 10 0" stroke="#600" fill="none"/></svg><span><b>${d.no} ${d.n}</b><br><small style="color:${RC[d.r]}">${'★'.repeat(d.r+1)} ${RAR[d.r]} ${POS[d.p]}, พลัง ${ovr(d)}, ${d.nat}<br>ท่าไม้ตาย: ${SK[d.s][0]}</small></span></button>`;
@@ -509,7 +509,7 @@ if(!name){beep(150,.3);return $('#er').textContent='กรุณาตั้ง�
 S.club={name,icon:draft.icon,kit:draft.kit};if(UID)S.uid=UID;S.xi=ids;ids.forEach(i=>{if(!S.own.includes(i))S.own.push(i)});S.pos={};save();apply();menu()}
 const menu9=menu;menu=()=>{if(!S.club)return signup();menu9()};
 const start9=start;start=c=>{start9(c);if(TEAMS[G.opp][1]==TEAMS[0][1])G.opp=G.opp%7+1};
-const draw9=draw;draw=()=>{draw9();X.textAlign='center';X.font='bold 12px system-ui';X.fillStyle='#fff';X.fillText(G.end>90&&G.min>=90?'ต่อเวลา':G.half?'ครึ่งหลัง':'ครึ่งแรก',cv.clientWidth/2,66)};
+const draw9=draw;draw=()=>{draw9();X.textAlign='center';X.font='bold 12px system-ui';X.fillStyle='#fff';X.fillText(G.end>90&&G.min>=90?'ต่อเวลา':'',cv.clientWidth/2,66)};
 // ปลดล็อกเสียงบนมือถือ: ต้องสั่งตอนปล่อยนิ้ว
 for(const ev of['pointerup','touchend','click','keydown'])addEventListener(ev,()=>{if(!S.mute&&(!AC||AC.state!='running'))audio()},true);
 // เสียงเอฟเฟกต์ประจำสกิล (ลำดับเดียวกับ SK)
@@ -2313,7 +2313,7 @@ const left=()=>{const s=Math.max(0,Math.floor((S.rk.at+WEEK-Date.now())/1000));r
 const find=online;online=()=>{if(G)return;settle();const L=table(Math.min(1,(Date.now()-S.rk.at)/WEEK));
 sel=null;pop=null;ui.dataset.v='';ui.className='home';
 ui.innerHTML=`<svg viewBox="0 0 960 540"><rect x="-480" width="1920" height="540" fill="#0b2450"/>${gbtn(12,10,72,48,'#f2a900','‹','menu()',34)}${T(104,45,'🏆 จัดอันดับไต่แรงก์',28)}${T(940,42,'💎 '+(S.gem|0),22,'#fff','end')}
-${box(20,70,480,452,'#0d2a5c','#ffc83d',18)}${T(44,104,'ตารางอันดับ (คู่แข่งเป็น AI)',22,'#ffc83d')}${L.map((v,i)=>{const x=28+(i/10|0)*234,y=116+(i%10)*40;return box(x,y,230,36,v.me?'#d98c00':'#12305f','#3f6fc0',8)+T(x+8,y+24,i+1,15)+emb(x+48,y+17,.6,Math.min(6,v.s/5|0))+T(x+66,y+24,v.n,15)+T(x+180,y+24,'★'+v.s,15,'#ffe66b','end')+T(x+224,y+24,GEM[i]?'💎'+GEM[i]:'',11,'#fff','end')}).join('')}
+${box(20,70,480,452,'#0d2a5c','#ffc83d',18)}${T(44,104,'ตารางอันดับ (คู่แข่งเป็น AI)',22,'#ffc83d')}${L.map((v,i)=>{const x=28+(i/10|0)*234,y=116+(i%10)*40;return box(x,y,230,36,v.me?'#d98c00':'#12305f','#3f6fc0',8)+T(x+8,y+25,i+1,16)+emb(x+48,y+17,.6,Math.min(6,v.s/5|0))+T(x+66,y+25,v.n,17)+T(x+180,y+25,'★'+v.s,17,'#ffe66b','end')+T(x+224,y+24,GEM[i]?'💎'+GEM[i]:'',12,'#fff','end')}).join('')}
 ${box(516,70,424,366,'#0d2a5c','#7fd0ff',18)}<g id="rkInfo"></g>
 ${T(728,200,'รีเซ็ตทุก 7 วัน',20,'#ffc83d','middle')}${T(728,232,when(S.rk.at+WEEK),19,'#fff','middle')}
 ${T(728,318,'เวลาตอนนี้',18,'#cfeaff','middle')}
@@ -2327,6 +2327,6 @@ window.rankFind=()=>{note='';find()};
 const res=result;result=(w,d)=>{if(G&&G.on&&!G.spin&&!G.ranked){settle();S.rk.n++;save()}res(w,d)}}
 
 // ขยายปุ่มควบคุมตามขนาดจอ เมื่อเปิดบนเว็บหรือขยายเต็มจอ
-{const st=document.head.appendChild(document.createElement('style'));const fit=()=>{const k=Math.max(1,Math.min(2,Math.min(innerWidth,innerHeight)*.22/62));st.textContent=`#game button[data-a],#game button#sk,#game button#sk2,#game button#fe,#game button#sw,#joy{zoom:${k.toFixed(2)}}`};addEventListener('resize',fit);document.addEventListener('fullscreenchange',()=>setTimeout(fit,300));fit()}
+{const st=document.head.appendChild(document.createElement('style'));const fit=()=>{const k=Math.max(1,Math.min(1.7,Math.min(innerWidth,innerHeight)*.18/62));st.textContent=`#game button[data-a]:not([data-a=pause]):not(#ai),#game button#sk,#game button#sk2,#game button#fe,#game button#sw{zoom:${k.toFixed(2)}}#joy{zoom:${Math.max(1,k*.85).toFixed(2)}}#hud{zoom:${(1+(k-1)*.6).toFixed(2)}}`};addEventListener('resize',fit);document.addEventListener('fullscreenchange',()=>setTimeout(fit,300));fit()}
 </script>
 </body></html>
